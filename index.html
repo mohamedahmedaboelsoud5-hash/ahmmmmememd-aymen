@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أكاديمية القدس — نظام الإدارة</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="site-brand">
+      <div class="site-title">أكاديمية الاقصي</div>
+      <div class="site-subtitle">نظام الإدارة، المشرفون، المعلمون والمعلمات</div>
+    </div>
+
+    <div class="header-nav-history">
+      <button id="backBtn" type="button" class="ghost" disabled>← رجوع</button>
+    </div>
+
+    <div class="search-wrap">
+      <input id="globalSearch" type="search" placeholder="بحث شامل: اسم، بريد، هاتف، إعلان، مصروف..." />
+      <button id="clearSearchBtn" type="button">مسح</button>
+    </div>
+
+    <div class="header-actions">
+      <div class="period-picker">
+        <select id="monthSelect" aria-label="الشهر"></select>
+        <select id="yearSelect" aria-label="السنة"></select>
+        <input id="customYearInput" type="number" min="1" max="999999" placeholder="سنة مفتوحة" title="أدخل أي سنة إلى ما لا نهاية" />
+        <button id="applyPeriodBtn" type="button">تطبيق</button>
+      </div>
+      <button id="exportPdfBtn" type="button" class="primary">تصدير PDF</button>
+      <button id="exportJsonBtn" type="button" class="ghost">نسخة JSON</button>
+      <label class="ghost file-btn">
+        استيراد JSON
+        <input id="importJsonInput" type="file" accept="application/json" hidden />
+      </label>
+      <button id="wipeAllBtn" type="button" class="danger">تفريغ النظام</button>
+    </div>
+  </header>
+
+  <div id="searchResultsBar" class="search-results hidden"></div>
+
+  <div class="workspace">
+    <aside class="sidebar">
+      <button class="nav-btn active" data-folder="management">فولدر الإدارة والمالية</button>
+      <button class="nav-btn" data-folder="supervisors">فولدر المشرفين</button>
+      <button class="nav-btn" data-folder="teachers">فولدر المعلمين</button>
+      <button class="nav-btn" data-folder="female_teachers">فولدر المعلمات</button>
+    </aside>
+
+    <main id="folderContainer" class="folder-stage"></main>
+  </div>
+
+  <!-- صفحة داخل صفحة كاملة -->
+  <section id="subpageView" class="subpage-overlay hidden" aria-hidden="true">
+    <div class="subpage-shell">
+      <div class="subpage-topbar">
+        <button id="subpageBackBtn" type="button" class="ghost">← رجوع</button>
+        <h2 id="subpageTitle">صفحة داخلية</h2>
+        <button id="closeSubpageBtn" type="button">إغلاق</button>
+      </div>
+      <div id="subpageBody" class="subpage-content"></div>
+    </div>
+  </section>
+
+  <!-- عارض صورة الهوية مع Zoom -->
+  <div id="lightboxModal" class="lightbox hidden" aria-hidden="true">
+    <div class="lightbox-card">
+      <div class="lightbox-bar">
+        <span id="lightboxTitle">صورة الهوية</span>
+        <div class="row">
+          <button id="zoomOutBtn" type="button">-</button>
+          <span id="zoomLabel">100%</span>
+          <button id="zoomInBtn" type="button">+</button>
+          <button id="zoomResetBtn" type="button">100%</button>
+          <button id="closeLightboxBtn" type="button" class="danger">إغلاق</button>
+        </div>
+      </div>
+      <div id="lightboxStage" class="lightbox-stage">
+        <img id="lightboxImg" alt="صورة الهوية" />
+      </div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
